@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-oidc-issuer-validation-fix
+async-test-backend-pin
 
 ## Roadmap
 
@@ -85,4 +85,16 @@ Acceptance:
 Implementation: `backend/app/core/security.py`
 
 Tests: `backend/tests/test_security_auth.py::test_token_with_wrong_issuer_rejected`
+
+### async-test-backend-pin — Pin async test backend to asyncio to remove undeclared trio dependency
+
+Status: done
+
+Acceptance:
+- Async runner and LLM adapter tests run under asyncio without requiring the optional trio package
+- Full backend test suite passes with no ModuleNotFoundError for trio
+
+Implementation: `backend/tests/conftest.py`
+
+Tests: `backend/tests/test_runner_session.py`, `backend/tests/test_llm_adapters.py`
 

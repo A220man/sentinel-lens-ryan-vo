@@ -1,8 +1,15 @@
 # Changelog
 
+## 1.10.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.9.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+### Fixed
+- Pinned async test backend to asyncio via `anyio_backend` fixture in `backend/tests/conftest.py`; async runner/LLM tests no longer require the undeclared optional `trio` package (previously 10 trio-parametrized failures). Full backend suite: 34 passed.
 
 ## 1.8.0 — work-in-progress checkpoint
 
