@@ -17,6 +17,12 @@ test_engine = create_engine(TEST_DB_URL, connect_args={"check_same_thread": Fals
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
 
 
+@pytest.fixture
+def anyio_backend():
+    """Pin async tests to asyncio; trio is an undeclared optional dependency."""
+    return "asyncio"
+
+
 @pytest.fixture(scope="session", autouse=True)
 def setup_test_database():
     Base.metadata.create_all(bind=test_engine)

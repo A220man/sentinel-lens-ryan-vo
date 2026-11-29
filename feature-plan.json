@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "oidc-issuer-validation-fix",
+  "current_feature": "async-test-backend-pin",
   "features": [
     {
       "id": "open-session-runner-host",
@@ -108,6 +108,22 @@
       ],
       "tests": [
         "backend/tests/test_security_auth.py::test_token_with_wrong_issuer_rejected"
+      ]
+    },
+    {
+      "id": "async-test-backend-pin",
+      "title": "Pin async test backend to asyncio to remove undeclared trio dependency",
+      "status": "done",
+      "acceptance": [
+        "Async runner and LLM adapter tests run under asyncio without requiring the optional trio package",
+        "Full backend test suite passes with no ModuleNotFoundError for trio"
+      ],
+      "implementation": [
+        "backend/tests/conftest.py"
+      ],
+      "tests": [
+        "backend/tests/test_runner_session.py",
+        "backend/tests/test_llm_adapters.py"
       ]
     }
   ]
