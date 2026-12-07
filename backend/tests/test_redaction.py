@@ -155,3 +155,32 @@ def test_redact_secret_key_single_quote_format():
     first = redactor.redact_text(raw)
     second = redactor.redact_text(first)
     assert first == second
+
+def test_redact_compound_key_with_token_component():
+    """Test that compound keys with 'token' as a component are redacted,
+    while keys where 'token' appears only as a substring are not."""
+    redactor = RedactionFilter()
+    
+    # Keys that should be redacted (token is an exact component)
+    data = {
+        "user_token": "sensitive_token_value",
+        "my_token": "another_token",
+        "token_value": "token_here",
+    }
+    
+    scrubbed = redactor.redact_data(data)
+    assert scrubbed["user_token"] == "[REDACTED_CREDENTIAL]"
+    assert scrubbed["my_token"] == "[REDACTED_CREDENTIAL]"
+    assert scrubbed["token_value"] == "[REDACTED_CREDENTIAL]"
+    
+    # Keys that should NOT be redacted (token is part of a longer word/substring)
+    data2 = {
+        "tokenize_data": "some data",
+        "authenticity_token": "real token here",  # 'authenticity' contains 'auth' as substring
+        "password_file": "hasher123",
+    }
+    
+    scrubbed2 = redactor.redact_data(data2)
+    assert scrubbed2["tokenize_data"] == "some data"
+    assert scrubbed2["authenticity_token"] == "real token here"
+    assert scrubbed2["password_file"] == "[REDACTED_CREDENTIAL]"  # 'password' is exact match

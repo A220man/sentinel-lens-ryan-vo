@@ -1,8 +1,16 @@
 # Changelog
 
+## 1.12.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.11.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+### Added
+- `test_redact_compound_key_with_token_component` test in `backend/tests/test_redaction.py` verifying component-based key matching for compound keys containing "token"
+
 
 ## 1.10.0 — work-in-progress checkpoint
 
