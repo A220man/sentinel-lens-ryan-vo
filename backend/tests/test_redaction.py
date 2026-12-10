@@ -184,3 +184,30 @@ def test_redact_compound_key_with_token_component():
     assert scrubbed2["tokenize_data"] == "some data"
     assert scrubbed2["authenticity_token"] == "real token here"
     assert scrubbed2["password_file"] == "[REDACTED_CREDENTIAL]"  # 'password' is exact match
+
+def test_redact_refresh_token_compound_key():
+    """Test compound keys with 'refresh_token' as a component."""
+    redactor = RedactionFilter()
+    
+    # Keys that should be redacted (refresh_token is an exact component)
+    data = {
+        "refresh_token": "sensitive_refresh_value",
+        "my_refresh_token": "another_refresh",
+        "token_data": "token_here",  # token is exact component
+    }
+    
+    scrubbed = redactor.redact_data(data)
+    assert scrubbed["refresh_token"] == "[REDACTED_CREDENTIAL]"
+    assert scrubbed["my_refresh_token"] == "[REDACTED_CREDENTIAL]"
+    assert scrubbed["token_data"] == "[REDACTED_CREDENTIAL]"
+    
+    # Keys that should NOT be redacted (refresh_token is not a component,
+    # but 'token' appears as part of 'refresh_token' in a different context)
+    # Note: 'refresh_tokenize_data' should NOT be redacted since 'tokenize'
+    # is a single component containing 'token' as prefix but not as exact component
+    data2 = {
+        "refresh_tokenize_data": "some data",  # 'tokenize' is a component, not 'token'
+    }
+    
+    scrubbed2 = redactor.redact_data(data2)
+    assert scrubbed2["refresh_tokenize_data"] == "some data"
