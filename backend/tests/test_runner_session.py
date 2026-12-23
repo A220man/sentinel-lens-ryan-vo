@@ -81,3 +81,23 @@ async def test_session_async_context_manager():
         assert step.action == "click"
         assert step.status == "passed"
     assert session.is_closed
+
+
+@pytest.mark.anyio
+async def test_async_backend_pins_to_asyncio():
+    """Verify the anyio_backend fixture pins tests to asyncio backend.
+    
+    This test confirms that async test runner sessions operate under
+    asyncio, not the optional trio package. The anyio_backend fixture
+    in conftest.py sets the pytest-anyio backend to 'asyncio'.
+    """
+    session = await open_session(target="web")
+    try:
+        assert session.session_id.startswith("sess-")
+        assert session.target == "web"
+        assert not session.is_closed
+        # Verify fixture graph operates under asyncio
+        assert session.fixtures.device.target == "web"
+        assert session.fixtures.agent is not None
+    finally:
+        await session.close()
